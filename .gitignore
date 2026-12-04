@@ -1,0 +1,25 @@
+HELP.md
+target/
+release/
+*.out
+
+### Environment ###
+.env
+*.local
+
+### Maven ###
+!.mvn/wrapper/maven-wrapper.jar
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+
+### OS ###
+.DS_Store
+
+*.log

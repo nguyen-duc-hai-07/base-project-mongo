@@ -1,0 +1,33 @@
+spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/base_mongo_test
+      database: base_mongo_test
+      auto-index-creation: false
+    redis:
+      repositories:
+        enabled: false
+  mail:
+    host: localhost
+    port: 25
+
+security:
+  jwt:
+    secret: dGVzdC1vbmx5LXNlY3JldC1rZXktZm9yLXVuaXQtdGVzdHMtMTIzNDU2Nzg=
+    expiration-ms: 3600000
+    refresh-expiration-ms: 604800000
+  cors:
+    allowed-origins: "*"
+
+aws:
+  s3:
+    endpoint: http://localhost:9000
+    region: us-east-1
+    access-key: test-access-key
+    secret-key: test-secret-key
+    bucket-name: test-bucket
+
+google:
+  client-id: test-google-client-id

@@ -1,88 +1,38 @@
 package org.oplearn.project.repository;
 
-import jakarta.transaction.Transactional;
-import org.oplearn.project.dto.response.UserResponse;
 import org.oplearn.project.entity.User;
+import org.oplearn.project.enums.AuthProvider;
+import org.oplearn.project.repository.custom.UserRepositoryCustom;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.Modifying;
-import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
-import org.springframework.data.mongodb.repository.Update;
 
-import java.util.List;
+import java.util.Optional;
 
-public interface UserRepository extends MongoRepository<User, String> {
+public interface UserRepository extends MongoRepository<User, String>, UserRepositoryCustom {
+  Optional<User> findByIdAndIsDeletedFalse(String id);
 
-  @Aggregation(pipeline = {
-        """
-                              {
-                                $match: {
-                                  is_deleted: false,
-                                }
-                              }
-                            
-              """
-  }
-  )
-  List<UserResponse> findAllUsers();
+  Optional<User> findByUsernameAndIsDeletedFalse(String username);
 
-  @Aggregation({
-        """
-              {
-                   $match: {
-                         name: { $regex: ?0, $options: "i" },
-                         is_deleted: false
-                       }
-              }
-              """
-  })
-  List<UserResponse> search(String keyword, Pageable pageable);
+  Optional<User> findByEmailAndIsDeletedFalse(String email);
 
-  @Aggregation({
-        """
-        {
-            $match: {
-                _id: ?0,
-                isDeleted: false
-            }
-        }
-        """
-  })
-  UserResponse findUserById(String id);
+  Optional<User> findByCanonicalEmailAndIsDeletedFalse(String canonicalEmail);
 
+  Optional<User> findByProviderAndProviderIdAndIsDeletedFalse(AuthProvider provider, String providerId);
 
+  boolean existsByUsernameAndIsDeletedFalse(String username);
 
-  @Query("{'id': ?0}")
-  @Update("{'$set': {'is_deleted': true}}")
-  void deleteUser(String id);
+  boolean existsByEmailAndIsDeletedFalse(String email);
 
+  boolean existsByCanonicalEmailAndIsDeletedFalse(String canonicalEmail);
 
+  Page<User> findAllByIsDeletedFalse(Pageable pageable);
 
-
-
-//  @Aggregation({
-//        """
-//              {
-//                  $match: {
-//                    _id: ?0
-//                  }
-//                }
-//                {
-//                  $set: {
-//                    username: ?1,
-//                    password: ?2,
-//                    name: ?3,
-//                    email: ?4
-//                  }
-//                }
-//                {
-//                  $project: {
-//                    password: 0,
-//                    name: 0
-//                  }
-//                }
-//              """
-//  })
-//  UserResponse update(String id, String username, String password, String name, String email);
+  @Query("{ 'is_deleted': false, '$or': [ "
+      + "{ 'username': { '$regex': ?0, '$options': 'i' } }, "
+      + "{ 'full_name': { '$regex': ?0, '$options': 'i' } }, "
+      + "{ 'email': { '$regex': ?0, '$options': 'i' } } "
+      + "] }")
+  Page<User> search(String keyword, Pageable pageable);
 }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chào mừng bạn gia nhập!</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; color: #333333; }
+    .container { max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+    .header { background: linear-gradient(135deg, #0f3828, #164b36); padding: 32px; text-align: center; color: #f2d28b; }
+    .header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
+    .body-content { padding: 30px; color: #333333; line-height: 1.7; font-size: 15px; }
+    .footer { padding: 20px; text-align: center; font-size: 12px; color: #888888; background-color: #fafafa; border-top: 1px solid #eeeeee; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Chào Mừng Bạn!</h1>
+    </div>
+    <div class="body-content">
+      <p>Xin chào <strong th:text="${recipientName}">Người dùng</strong>,</p>
+      <p>Tài khoản của bạn đã được kích hoạt thành công. Chúc bạn có trải nghiệm tuyệt vời trên hệ thống.</p>
+    </div>
+    <div class="footer">
+      <p>© Base Project MongoDB Starter. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,6 +1,5 @@
 package org.oplearn.project.exception.base;
 
-
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
